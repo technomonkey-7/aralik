@@ -1,0 +1,57 @@
+ARALIK @SURUM@
+
+Engellenen siteleri açar. Öbür sitelere dokunmaz, hiçbir yere bilgi göndermez.
+
+
+KURMA
+  Aralik-Kur-@SURUM@.exe dosyasına çift tıklayın, "Kur" deyin.
+  Windows 10 (1809 ve sonrası) ya da Windows 11, 64 bit gerekir.
+
+"Windows bilgisayarınızı korudu" ekranı çıkarsa
+  Program henüz imzalı olmadığı için çıkar. "Ek bilgi"ye, sonra "Yine de çalıştır"a basın.
+  Bunu yalnız dosyayı github.com/technomonkey-7/aralik sayfasından
+  indirdiyseniz yapın.
+
+Hiç açılmıyorsa
+  Windows 11'de Akıllı Uygulama Denetimi açık olabilir; imzasız programları çalıştırmaz.
+  Bu durumda şimdilik Aralık'ı kullanamazsınız. Bu korumayı Aralık için kapatmanızı önermiyoruz:
+  Windows'u yeniden kurmadan geri açılamayabilir.
+
+Antivirüs uyarırsa
+  Korumanızı kapatmayın. Uyarının ekran görüntüsünü GitHub sayfasındaki Issues bölümüne yazabilirsiniz.
+
+
+KULLANMA
+  Simgesi saatin yanındadır; görmüyorsanız yukarı ok işaretine basın.
+  Açık olduğu sürece bir şey yapmanız gerekmez: engelli bir siteye girince yolunu kendisi bulur.
+  İlk girişte site birkaç saniye geç açılabilir.
+  IPTV yayını açılmıyorsa: Ayarlar > IPTV. Nasıl kurulduğu orada yazar.
+
+SORUN OLURSA
+  Ayarlar > Sorun bildir. Önce "Test et"e basın, bitince "Dosyayı kaydet" deyin.
+  Dosya bilgisayarınızda kalır, isterseniz siz gönderirsiniz. İçinde son bağlandığınız sitelerin adları
+  da olur. GitHub'daki Issues herkese açıktır: oraya koyacaksanız önce "Site adlarını da ekle"yi kapatın.
+  Aralık'ı kapatınca internetiniz kurulumdan önceki gibi çalışır.
+
+KALDIRMA
+  Windows Ayarlar > Uygulamalar > Aralık > Kaldır.
+
+
+Aralık açık kaynaktır (GPL-3.0). Kaynak kodu: https://github.com/technomonkey-7/aralik
+
+
+----------------------------------------------------------------------------------------------------
+
+ENGLISH
+
+Aralık opens blocked sites. It leaves other sites alone and sends nothing anywhere.
+
+Install: double-click Aralik-Kur-@SURUM@.exe and press Install. Windows 10 (1809+) or 11, 64-bit.
+If "Windows protected your PC" appears: the program is not signed yet. Press "More info", then
+"Run anyway", but only if you got the file from github.com/technomonkey-7/aralik.
+If it does not start at all, Smart App Control may be on; it blocks unsigned programs.
+If your antivirus warns you, do not turn it off. You can open an issue on GitHub with a screenshot.
+Problems: Settings > Report a problem. Press Test, then Save the file. The file stays on your computer.
+It lists sites you connected to recently. GitHub issues are public: turn off "Also include site names" before you post it there.
+Remove: Windows Settings > Apps > Aralık > Uninstall.
+Aralık is open source (GPL-3.0). Source code: https://github.com/technomonkey-7/aralik

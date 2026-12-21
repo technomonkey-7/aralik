@@ -1,0 +1,10 @@
+*.exe
+*.log
+node_modules/
+.superpowers/
+tarama-*.json
+test/liste-*.txt
+.claude/
+/cikti/
+*.syso
+.kisisel-izler

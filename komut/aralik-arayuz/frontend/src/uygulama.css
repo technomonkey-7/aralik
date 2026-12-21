@@ -1,0 +1,77 @@
+/* Tailwind: tema ve yardımcılar (sıfırlama yok: taslağın tarayıcı varsayılanlarına dayanan ölçüleri bozulmasın). */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./taslak.css";
+@import "./ayarlar/ayarlar.css";
+
+/* Taslakta panel bir masaüstü resminin üstünde duruyordu; burada pencerenin kendisidir. */
+html, body, #kok { margin: 0; height: 100%; }
+body { font-family: "Instrument Sans", system-ui, sans-serif; overflow: hidden; background: #131211; -webkit-user-select: none; user-select: none; cursor: default; }
+:root[data-tema="acik"] body { background: #f6f5f1; }
+input { -webkit-user-select: text; user-select: text; }
+.pn { position: relative; right: auto; bottom: auto; width: 100%; min-height: 100vh; border-radius: 0; box-shadow: none; }
+.pn.win { left: 0; top: 0; margin: 0; width: 100%; height: 100vh; border-radius: 0; }
+.wbar { --wails-draggable: drag; }
+.wbar button, .wbar .tabs { --wails-draggable: no-drag; }
+.pn.giris { animation: giris .22s var(--out); }
+@keyframes giris { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { @keyframes giris { from { opacity: 0; } } }
+/* Çık'ta motor durmadıysa kısa uyarı (arayüz 4 sn sonra kapanır). */
+.uyari { position: absolute; z-index: 5; left: 12px; right: 12px; top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface2); color: var(--ink); box-shadow: 0 0 0 1px #e5484d; font-weight: 500; line-height: 1.4; }
+
+/* Tam pencere her boya uyar; 940×604'te taslakla aynıdır. Büyük ekranda içerik
+   satır satır uzamasın diye genişliği sınırlıdır ve ortalanır. */
+.win .views { height: calc(100vh - 52px); }
+.wana { position: absolute; inset: 0; margin: auto; width: 100%; max-width: 1240px; max-height: 740px; grid-template-columns: clamp(420px, 46%, 560px) minmax(0, 1fr); }
+.wana .door { --dh: 74.34%; height: calc(100% - 195px); } /* anahtarın altı sağdaki DNS kutusunun altıyla aynı hizada */
+.wana > div:first-child { min-height: 0; }
+.wsit { position: relative; --en: clamp(260px, var(--lst, clamp(336px, 26vw, 420px)), calc(100% - 520px)); grid-template-columns: var(--en) minmax(0, 1fr); }
+.ayirici { position: absolute; z-index: 2; top: 0; bottom: 0; left: var(--en); width: 10px; margin-left: -2px; cursor: col-resize; touch-action: none; outline: none; }
+.ayirici::before { content: ""; position: absolute; top: 0; bottom: 0; left: 1px; width: 1px; background: transparent; transition: background .15s; }
+.ayirici::after { content: ""; position: absolute; top: 50%; left: -1px; width: 5px; height: 36px; margin-top: -18px; border-radius: 3px; background: var(--track); box-shadow: 0 0 0 1px var(--line); transition: background .15s; }
+.ayirici:is(:hover, .tut, :focus-visible)::before, .ayirici:is(:hover, .tut, :focus-visible)::after { background: var(--amber-deep); }
+.dty .ic { padding: clamp(8px, calc(5vh - 22px), 48px) max(32px, calc((100% - 760px) / 2)) 26px; }
+@media (min-height: 660px) {
+  .wsag .srows { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .wsag .srow { flex: 1 0 40px; max-height: 62px; height: auto; }
+  /* Yer varsa DNS kutusu anahtarla aynı satırda ve aynı boyda. */
+  .wsag > .kume { flex: none; height: 88px; display: flex; }
+  .wsag > .kume .sat { flex: 1; padding: 0 20px; }
+}
+@media (max-height: 590px) { .wsag .srow:nth-child(n+8) { display: none; } }
+@media (min-height: 760px) {
+  .dty .acik { flex: 0 0 auto; }
+  .dty .eyl { padding-top: 20px; }
+}
+/* Kapalı kapı (18.12.2026, kullanıcının seçtiği "Belirgin kanatlar"): kapalıyken kanatlar aydınlık, çerçeveli ve
+   kollu, aralık karanlık; böylece kapalı hal de bir bakışta kapı. Açılınca ışık arkadan geldiği için kanatlar kararır. */
+.door { background: linear-gradient(180deg, #131110 var(--dh), #1f1c18 var(--dh), #171512); }
+.door .leaf { overflow: hidden; border-radius: 4px; }
+.door .leaf::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #4b443c, #39332d); transition: opacity .35s ease; }
+.door .leaf::after { content: ""; position: absolute; inset: 9px 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(255,236,210,.13), inset 0 1px 6px rgba(0,0,0,.28); transition: opacity .35s ease; }
+.door .kol { position: absolute; z-index: 2; top: 50%; width: 4px; height: 26px; margin-top: -13px; border-radius: 3px; background: linear-gradient(180deg, #d8cbb8, #a3988a); box-shadow: 0 1px 3px rgba(0,0,0,.5); transition: opacity .35s ease; }
+.door .l .kol { right: 5px; }
+.door .r .kol { left: 5px; }
+.wana .door .leaf::after { inset: 16px 22px; }
+.wana .door .kol { width: 5px; height: 56px; margin-top: -28px; }
+.wana .door .l .kol { right: 9px; }
+.wana .door .r .kol { left: 9px; }
+.pn[data-state="acik"] .door .leaf::before { opacity: 0; }
+.pn[data-state="acik"] .door .leaf::after { opacity: .25; }
+.pn[data-state="acik"] .door .kol { opacity: .45; }
+.pn[data-state="kapali"] .door .slit { background: #0a0908; filter: none; }
+
+/* Dar satırda site adı değil, yöntem kısalır. */
+.lst .srow .nm { flex: 0 0 auto; max-width: 62%; }
+.lst .srow .how { flex: 1 1 0; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* odak halkası hapın köşelerini izlesin */
+.tabs button:focus-visible { border-radius: 9px; outline-offset: 0; }
+
+/* Değeri daha okunmamış anahtar: servis durmuş ya da açılıyor. */
+.mini[disabled] { opacity: .45; cursor: default; }
+
+/* Liste kendi kenarında kesilir: odak halkası içeride durur. */
+.srows button:focus-visible { outline-offset: -2px; }
+.res .in button:focus-visible { border-radius: 5px; }

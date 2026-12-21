@@ -1,0 +1,67 @@
+/* Ayarlar'ın Özellikler bölümü ve IPTV sayfası. */
+.bolum { flex: none; margin: 0; padding: 4px 18px 6px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.srow .how.on, .sat .d.on { color: var(--amber-text); }
+
+/* Şekil: site ayrıntısındakinin tersi. Cevap sağdaki sunucudan soldaki ekrana gelir. */
+.sek > * { transition: opacity .18s ease; }
+.sek.kapali .ile { opacity: .3; }
+.ters { --d: 96px; }
+.ters .wall { left: auto; right: var(--d); }
+.ters .pk.dur { left: calc(100% - var(--d) + 6px); right: auto; }
+.ters .not { left: auto; right: calc(var(--d) + 14px); }
+.ters .cihaz { position: absolute; left: 0; top: 2px; width: 20px; height: 20px; color: var(--muted); }
+.ters .cihaz.dolu { color: var(--amber-text); }
+.ters .cihaz svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.parca { position: absolute; left: 30px; top: 2px; display: flex; gap: 3px; }
+.parca i { display: grid; place-items: center; width: 13px; height: 20px; border-radius: 4px; background: var(--amber); color: #3b2200; font-style: normal; font-size: 11px; font-weight: 600; }
+.oynat .parca i { animation: gel .7s var(--out) backwards; }
+.oynat .parca i:nth-child(1) { animation-delay: .15s; }
+.oynat .parca i:nth-child(2) { animation-delay: .22s; }
+.oynat .parca i:nth-child(3) { animation-delay: .29s; }
+.oynat .parca i:nth-child(4) { animation-delay: .36s; }
+.oynat .parca i:nth-child(5) { animation-delay: .43s; }
+@keyframes gel { from { transform: translateX(150px); opacity: 0; } 25% { opacity: 1; } }
+
+.sat .t.uzun { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kume > [aria-live] { box-shadow: inset 0 1px 0 var(--line); }
+:is(.iptv, .iki2) .sat .fav { width: 26px; height: 26px; border-radius: 7px; font-size: 12px; }
+.anl { padding: 10px 18px 0; }
+.anl h4 { margin: 0; font-size: 13px; font-weight: 600; }
+.anl h4 span { font-weight: 400; color: var(--muted); }
+.anl p { margin: 1px 0 9px; font-size: 12.5px; line-height: 1.4; opacity: .86; text-wrap: pretty; }
+.anl .tek { font-size: 11.5px; color: var(--muted); opacity: 1; }
+.adim, .madde { margin: 0; padding: 0 18px; list-style: none; line-height: 1.4; }
+.adim { counter-reset: a; }
+.adim li { position: relative; counter-increment: a; padding: 0 0 10px 22px; }
+.adim li::before { content: counter(a); position: absolute; left: 0; top: 0; font-weight: 600; color: var(--amber-text); font-variant-numeric: tabular-nums; }
+.adim b { display: block; font-weight: 560; }
+.adim span { display: block; }
+.adim span, .madde { font-size: 12.5px; color: var(--muted); text-wrap: pretty; }
+.madde li { padding: 0 0 7px; }
+
+/* Panelde sayfa kayar; alttaki solma devamı olduğunu gösterir. */
+.iptv { flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 4px 0 26px; scrollbar-width: none; outline: none;
+  mask: linear-gradient(#000 calc(100% - 30px), transparent); }
+.iptv:focus-visible { box-shadow: inset 0 0 0 2px var(--amber-deep); border-radius: 12px; }
+.iptv .gor { padding-top: 10px; }
+
+/* Tam pencere: solda liste, sağda seçilen sayfa. */
+.wdt { display: grid; grid-template-columns: 252px minmax(0, 1fr); height: 100%; }
+.wdt > .lst { display: flex; flex-direction: column; min-height: 0; padding: 10px 0 14px; box-shadow: inset -1px 0 0 var(--line); }
+.wdt .bolum { padding: 8px 20px 4px; }
+.wdt .grup { margin: 0 12px 10px; }
+.wdt .dibi { margin: auto 12px 0; }
+.wdt .sur { text-align: left; padding: 6px 8px 0; }
+.wdt > .sag { overflow-y: auto; padding: clamp(14px, calc(5vh - 16px), 48px) max(32px, calc((100% - 760px) / 2)) 20px; scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
+.sag h3 { margin: 0 0 14px; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
+.sag :is(.kume, .sek) { margin-left: 0; margin-right: 0; margin-bottom: 12px; }
+.sag :is(.anl, .adim, .madde, .gor, .yz) { padding-left: 0; padding-right: 0; }
+.sag .alt { margin: 0; }
+.sag .dar { max-width: 460px; }
+.sag .ana-b { padding: 0 18px; }
+.sag .haber { text-align: left; padding: 8px 0 0; }
+.iki2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px 32px; } /* en dar pencerede tek sütun */
+.iki2 .gor:first-child { padding-top: 2px; }
+.iki2 .ters { --d: 80px; }
+.iki2 .parca { left: 27px; gap: 2px; }
+.iki2 .ters .not { right: calc(var(--d) + 12px); }
