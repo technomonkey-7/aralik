@@ -379,6 +379,14 @@ func durumYaz(d Deneme, sure time.Duration) string {
 	return "yarıda kesildi"
 }
 
+// denemeYaz durumYaz'ın cümle içinde öznesiyle kullanılan hâlidir.
+func denemeYaz(d Deneme, sure time.Duration) string {
+	if d.Durum == DurumIP {
+		return durumYaz(d, sure)
+	}
+	return "bağlantı " + durumYaz(d, sure)
+}
+
 // is tek bir denemenin tarifidir.
 type is struct {
 	ad     string // SNI
@@ -504,7 +512,7 @@ func (t *Teshisci) Bak(ctx context.Context, ad string) Sonuc {
 			zehir = true
 			yaz("Ağın DNS'i %s dedi, orada site yerine geçersiz sertifikalı bir sunucu var: ağın cevabı değiştiriliyor", adresler(duzIP))
 		} else {
-			yaz("Ağın DNS'i başka adres verdi (%s); bu tek başına engel değildir", adresler(duzIP))
+			yaz("Ağın DNS'i başka adres verdi (%s), orada %s; bu tek başına engel değildir", adresler(duzIP), denemeYaz(b, sure))
 		}
 	default:
 		yaz("Ağın DNS'i ile şifreli DNS uyumlu")

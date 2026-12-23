@@ -13,6 +13,7 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -422,21 +423,30 @@ func sirayla[T any](ctx context.Context, n int, is func(ctx context.Context, i i
 
 // ---- Zehirlenme ----
 
+// kesinEngel hiçbir sitenin olamayacağı adreslerdir: şifreli DNS'e sorulmadan
+// da engel sayılır.
+var kesinEngel = []netip.Addr{
+	netip.MustParseAddr("0.0.0.0"),
+	netip.MustParseAddr("195.175.254.2"), // BTK
+	netip.MustParseAddr("193.192.98.41"), // TurkNet; cevap vermez, sertifikasından tanınmaz
+}
+
 var engelAraliklari = []netip.Prefix{
 	netip.MustParsePrefix("127.0.0.0/8"),
-	netip.MustParsePrefix("0.0.0.0/32"),
-	netip.MustParsePrefix("195.175.254.2/32"),
 	netip.MustParsePrefix("10.0.0.0/8"),
 	netip.MustParsePrefix("192.168.0.0/16"),
 	netip.MustParsePrefix("172.16.0.0/12"),
 	netip.MustParsePrefix("100.64.0.0/10"),
 }
 
-// EngelMi adresin engel cevaplarında görülen türden (loopback, 0.0.0.0, BTK
-// 195.175.254.2, özel aralıklar) olup olmadığını söyler. Tek başına engel
-// kanıtı değildir: yerel ağ adları da özel adres döner (bkz. Zehirli).
+// EngelMi adresin engel cevaplarında görülen türden (loopback, kesinEngel,
+// özel aralıklar) olup olmadığını söyler. Tek başına engel kanıtı değildir:
+// yerel ağ adları da özel adres döner (bkz. Zehirli).
 func EngelMi(a netip.Addr) bool {
 	a = a.Unmap()
+	if slices.Contains(kesinEngel, a) {
+		return true
+	}
 	for _, p := range engelAraliklari {
 		if p.Contains(a) {
 			return true
@@ -448,9 +458,9 @@ func EngelMi(a netip.Addr) bool {
 // Zehirli, düz DNS ile şifreli DNS cevaplarını karşılaştırıp düz DNS'in sahte
 // cevap verip vermediğini söyler:
 //   - düz boş, DoH dolu: zehir (düz cevap bastırılmış)
-//   - düz cevapta engel IP'si (loopback, 0.0.0.0, BTK 195.175.254.2, özel aralıklar) var:
+//   - düz cevapta engel IP'si (loopback, kesinEngel, özel aralıklar) var:
 //     zehir; ancak DoH da aynı adresi veriyorsa (yerel ağ adı) zehir değil
-//   - 195.175.254.2 ve 0.0.0.0, DoH boş olsa da zehirdir
+//   - kesinEngel adresleri, DoH boş olsa da zehirdir
 //   - iki genel adres farklıysa (CDN) zehir değil
 func Zehirli(duz, doh []netip.Addr) bool {
 	if len(duz) == 0 {
@@ -460,13 +470,12 @@ func Zehirli(duz, doh []netip.Addr) bool {
 	for _, a := range doh {
 		dohte[a.Unmap()] = true
 	}
-	btk, sifir := netip.MustParseAddr("195.175.254.2"), netip.MustParseAddr("0.0.0.0")
 	for _, a := range duz {
 		a = a.Unmap()
 		if !EngelMi(a) || dohte[a] {
 			continue
 		}
-		if len(doh) > 0 || a == btk || a == sifir {
+		if len(doh) > 0 || slices.Contains(kesinEngel, a) {
 			return true
 		}
 	}

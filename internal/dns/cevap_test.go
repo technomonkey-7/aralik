@@ -542,7 +542,7 @@ func TestTemizZehirlendi(t *testing.T) {
 		d.ag.cevap = sabit(0, adresKaydi(ad, ip, 300))
 		return d
 	}
-	for _, ip := range []string{"127.0.0.1", "0.0.0.0", "195.175.254.2", "10.9.9.9"} {
+	for _, ip := range []string{"127.0.0.1", "0.0.0.0", "195.175.254.2", "193.192.98.41", "10.9.9.9"} {
 		d := zehirli(ip)
 		d.sahteMi(t, ad)
 		if !slices.Equal(d.silinen, []string{ad}) {

@@ -3,7 +3,7 @@ package surum
 
 import "runtime/debug"
 
-const temel = "0.4.1"
+const temel = "0.4.2"
 
 // Al kısa sürüm metnini verir (ör. "0.4.1-ae29816").
 func Al() string {

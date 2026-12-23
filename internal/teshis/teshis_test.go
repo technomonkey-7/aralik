@@ -507,7 +507,27 @@ func TestBakBaskaAdresKapali(t *testing.T) {
 	s.Engelle(olu)
 	tt := yeniTeshisci(s, kisaSure)
 	tt.Cevir = cevrilen(s, map[string]netip.Addr{"203.0.113.80": olu})
-	if r := tt.Bak(context.Background(), "cdn.test"); r.Tur != Acik {
+	r := tt.Bak(context.Background(), "cdn.test")
+	if r.Tur != Acik {
+		t.Fatalf("%s; kanıt %q", r.Tur, r.Kanit)
+	}
+	// Bilinmeyen bir engel adresi tanı dosyasından tanınabilsin.
+	if !strings.Contains(strings.Join(r.Kanit, "\n"), "(203.0.113.80), orada TCP bağlantısı") {
+		t.Errorf("kanıt o adresin cevap vermediğini söylemeli: %q", r.Kanit)
+	}
+}
+
+// TurkNet engelli adı kendi 193.192.98.41 adresine çözer; orada kimse cevap
+// vermez, yani sertifikasından tanınamaz (23.12.2026'da ölçüldü).
+func TestBakTurkNetEngelAdresi(t *testing.T) {
+	t.Parallel()
+	s := sansurcu.Yeni(t, sansurcu.Kural{})
+	s.Zehirle("engelli.test", netip.MustParseAddr("193.192.98.41"))
+	olu := s.Adresler("olu.test")[0]
+	s.Engelle(olu)
+	tt := yeniTeshisci(s, kisaSure)
+	tt.Cevir = cevrilen(s, map[string]netip.Addr{"193.192.98.41": olu})
+	if r := tt.Bak(context.Background(), "engelli.test"); r.Tur != DNSEngeli {
 		t.Fatalf("%s; kanıt %q", r.Tur, r.Kanit)
 	}
 }
